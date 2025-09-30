@@ -1,0 +1,380 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', sans-serif;
+  background: linear-gradient(to bottom, #4a90e2, #7ab8f5);
+  color: #333;
+  min-height: 100vh;
+  padding: 20px;
+  transition: background 0.3s ease;
+}
+
+/* Dark Mode */
+.dark {
+  background: linear-gradient(to bottom, #1e3a5f, #2c5282);
+  color: #f0f0f0;
+}
+
+/* Container */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.dark header {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #2c5282;
+  margin: 0;
+}
+
+.dark header h1 {
+  color: #fff;
+}
+
+/* Theme Toggle */
+#theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.1);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.dark #theme-toggle {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dark #theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Search Form */
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 250px;
+  padding: 12px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.dark input[type="text"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark input[type="text"]:focus {
+  border-color: #7ab8f5;
+  box-shadow: 0 0 0 3px rgba(122, 184, 245, 0.2);
+}
+
+input[type="text"]::placeholder {
+  color: #999;
+}
+
+.dark input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Buttons */
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #4a90e2;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: #357abd;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#geo-btn {
+  padding: 12px 16px;
+  font-size: 1.1rem;
+  background: #5cb85c;
+}
+
+#geo-btn:hover {
+  background: #4cae4c;
+  box-shadow: 0 4px 12px rgba(92, 184, 92, 0.3);
+}
+
+/* Weather Cards */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.4s ease;
+}
+
+.dark .card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Current Weather Card */
+#current {
+  text-align: center;
+}
+
+#current h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #2c5282;
+}
+
+.dark #current h2 {
+  color: #fff;
+}
+
+#current img {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+}
+
+.temp {
+  font-size: 3rem;
+  font-weight: 300;
+  margin: 1rem 0;
+  color: #2c5282;
+}
+
+.dark .temp {
+  color: #fff;
+}
+
+#current p {
+  font-size: 1.1rem;
+  color: #666;
+  margin: 0.5rem 0;
+  text-transform: capitalize;
+}
+
+.dark #current p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Forecast Section */
+#forecast-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 2rem 0 1rem 0;
+  color: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.grid .card {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: transform 0.2s ease;
+  margin-bottom: 0;
+}
+
+.grid .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.grid .card p {
+  margin: 0.5rem 0;
+  color: #666;
+}
+
+.dark .grid .card p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.grid .card strong {
+  font-size: 1.3rem;
+  color: #2c5282;
+}
+
+.dark .grid .card strong {
+  color: #fff;
+}
+
+.grid .card img {
+  width: 60px;
+  height: 60px;
+  margin: 0.5rem auto;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  margin-top: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dark footer {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+footer p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.dark footer p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Utility Classes */
+.hidden {
+  display: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  #theme-toggle {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  input[type="text"] {
+    min-width: 100%;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .temp {
+    font-size: 2.5rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  .temp {
+    font-size: 2rem;
+  }
+
+  #current img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
